@@ -1,0 +1,239 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   PALETTE (all modes driven by the user's four-colour spec):
+   #1B262C  →  hsl(196 27% 14%)   — darkest bg
+   #0F4C75  →  hsl(207 79% 25%)   — deep navy blue
+   #3282B8  →  hsl(207 56% 46%)   — mid blue / primary
+   #BBE1FA  →  hsl(207 88% 86%)   — sky blue / text
+───────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    --background: 196 27% 96%;
+    --foreground: 207 79% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 207 79% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 207 79% 15%;
+
+    --primary: 207 56% 46%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 207 30% 88%;
+    --secondary-foreground: 207 79% 20%;
+
+    --muted: 207 20% 90%;
+    --muted-foreground: 207 30% 45%;
+
+    --accent: 207 79% 25%;
+    --accent-foreground: 207 88% 86%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 207 20% 82%;
+    --input: 207 20% 82%;
+    --ring: 207 56% 46%;
+
+    --radius: 0.625rem;
+
+    /* Agent colours — light */
+    --chart-1: 207 56% 46%;    /* blue   — Analyst   */
+    --chart-2: 207 79% 25%;    /* navy   — Reasoner  */
+    --chart-3: 196 50% 40%;    /* teal   — Synthesizer */
+    --chart-4: 207 88% 70%;    /* sky    — accent    */
+    --chart-5: 207 30% 55%;    /* steel              */
+
+    --font-sans: 'Inter', 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --shadow-sm: 0 1px 3px hsl(0 0% 0% / 0.08), 0 1px 2px hsl(0 0% 0% / 0.05);
+    --shadow: 0 4px 6px hsl(0 0% 0% / 0.08), 0 2px 4px hsl(0 0% 0% / 0.05);
+    --shadow-md: 0 8px 16px hsl(0 0% 0% / 0.1), 0 4px 6px hsl(0 0% 0% / 0.07);
+    --shadow-lg: 0 16px 32px hsl(0 0% 0% / 0.12), 0 8px 16px hsl(0 0% 0% / 0.08);
+    --shadow-xl: 0 24px 48px hsl(0 0% 0% / 0.15);
+
+    --sidebar-background: 196 27% 96%;
+    --sidebar-foreground: 207 79% 15%;
+    --sidebar-primary: 207 56% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 207 30% 88%;
+    --sidebar-accent-foreground: 207 79% 20%;
+    --sidebar-border: 207 20% 82%;
+    --sidebar-ring: 207 56% 46%;
+    --sidebar: 0 0% 100%;
+    --tracking-normal: -0.01em;
+    --spacing: 0.25rem;
+  }
+
+  .dark {
+    /* ── deep dark using the four specified colours ── */
+    --background: 196 27% 8%;          /* darker than #1B262C */
+    --foreground: 207 88% 86%;         /* #BBE1FA */
+
+    --card: 196 27% 12%;               /* close to #1B262C */
+    --card-foreground: 207 88% 86%;
+
+    --popover: 196 27% 14%;            /* #1B262C */
+    --popover-foreground: 207 88% 86%;
+
+    --primary: 207 56% 46%;            /* #3282B8 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 207 79% 20%;          /* close to #0F4C75 */
+    --secondary-foreground: 207 88% 86%;
+
+    --muted: 196 27% 18%;
+    --muted-foreground: 207 50% 60%;
+
+    --accent: 207 79% 25%;             /* #0F4C75 */
+    --accent-foreground: 207 88% 86%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 196 27% 20%;
+    --input: 196 27% 20%;
+    --ring: 207 56% 46%;
+
+    /* Agent colours — dark (vivid against the dark bg) */
+    --chart-1: 207 88% 70%;    /* sky blue    — Analyst     */
+    --chart-2: 207 56% 55%;    /* mid blue    — Reasoner    */
+    --chart-3: 196 60% 55%;    /* teal        — Synthesizer */
+    --chart-4: 207 88% 86%;    /* light sky   — accent      */
+    --chart-5: 207 30% 45%;    /* steel                     */
+
+    --sidebar-background: 196 27% 10%;
+    --sidebar-foreground: 207 88% 86%;
+    --sidebar-primary: 207 56% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 207 79% 25%;
+    --sidebar-accent-foreground: 207 88% 86%;
+    --sidebar-border: 196 27% 20%;
+    --sidebar-ring: 207 56% 46%;
+    --sidebar: 196 27% 12%;
+
+    --shadow-sm: 0 1px 3px hsl(0 0% 0% / 0.5),  0 1px 2px hsl(0 0% 0% / 0.35);
+    --shadow:    0 4px 6px hsl(0 0% 0% / 0.55),  0 2px 4px hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 8px 16px hsl(0 0% 0% / 0.6),  0 4px 6px hsl(0 0% 0% / 0.45);
+    --shadow-lg: 0 16px 32px hsl(0 0% 0% / 0.65), 0 8px 16px hsl(0 0% 0% / 0.5);
+    --shadow-xl: 0 24px 48px hsl(0 0% 0% / 0.75);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: var(--tracking-normal);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  /* ── Animated hero gradient background ── */
+  .hero-gradient {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, hsl(207 56% 46% / 0.2), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 30%,  hsl(207 79% 25% / 0.15), transparent),
+      radial-gradient(ellipse 50% 30% at 20% 70%,  hsl(196 60% 55% / 0.12), transparent),
+      hsl(var(--background));
+  }
+
+  /* ── Gradient text (sky → blue) ── */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      hsl(207 88% 86%) 0%,
+      hsl(207 56% 60%) 50%,
+      hsl(207 79% 35%) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Subtle card glow on hover ── */
+  .card-glow-cyan:hover {
+    box-shadow: 0 0 0 1px hsl(207 88% 70% / 0.5), 0 8px 24px hsl(207 88% 70% / 0.15);
+  }
+  .card-glow-violet:hover {
+    box-shadow: 0 0 0 1px hsl(207 56% 55% / 0.5), 0 8px 24px hsl(207 56% 55% / 0.15);
+  }
+  .card-glow-emerald:hover {
+    box-shadow: 0 0 0 1px hsl(196 60% 55% / 0.5), 0 8px 24px hsl(196 60% 55% / 0.15);
+  }
+
+  /* ── Loading shimmer ── */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted) / 0.4) 0%,
+      hsl(207 56% 46% / 0.25) 50%,
+      hsl(var(--muted) / 0.4) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  /* ── Score bar gradient fill ── */
+  .score-fill-cyan    { background: linear-gradient(90deg, hsl(207 88% 70%), hsl(207 88% 86%)); }
+  .score-fill-violet  { background: linear-gradient(90deg, hsl(207 56% 46%), hsl(207 56% 65%)); }
+  .score-fill-emerald { background: linear-gradient(90deg, hsl(196 60% 40%), hsl(196 60% 60%)); }
+
+  /* ── Glow pulse on active agent card ── */
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 1;   }
+  }
+  .glow-pulse {
+    animation: glow-pulse 1.8s ease-in-out infinite;
+  }
+
+  /* ── Winner banner ── */
+  .winner-banner {
+    background: linear-gradient(
+      135deg,
+      hsl(207 79% 25% / 0.35) 0%,
+      hsl(207 56% 46% / 0.25) 50%,
+      hsl(207 88% 86% / 0.1)  100%
+    );
+    border: 1px solid hsl(207 56% 46% / 0.45);
+  }
+
+  /* ── Glassmorphism card ── */
+  .glass {
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    background: hsl(var(--card) / 0.8);
+    border: 1px solid hsl(207 56% 46% / 0.2);
+  }
+}
